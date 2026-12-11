@@ -1,0 +1,5 @@
+[test]
+preload = ["reflect-metadata"]
+
+[install]
+linker = "hoisted"

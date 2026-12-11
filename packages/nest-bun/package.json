@@ -1,0 +1,87 @@
+{
+  "name": "nest-bun",
+  "version": "0.1.0",
+  "description": "NestJS 12 on Bun: HTTP/WebSocket adapter, TypeBox validation, OpenAPI 3.1 + Scalar",
+  "keywords": [
+    "nestjs",
+    "nest",
+    "bun",
+    "http-adapter",
+    "websocket",
+    "typebox",
+    "validation",
+    "openapi",
+    "scalar",
+    "standard-schema"
+  ],
+  "author": "cuongboi",
+  "license": "MIT",
+  "homepage": "https://github.com/cuongboi/nest-bun#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cuongboi/nest-bun.git",
+    "directory": "packages/nest-bun"
+  },
+  "bugs": {
+    "url": "https://github.com/cuongboi/nest-bun/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./platform-bun": {
+      "types": "./dist/platform-bun/index.d.ts",
+      "import": "./dist/platform-bun/index.js"
+    },
+    "./typebox": {
+      "types": "./dist/typebox/index.d.ts",
+      "import": "./dist/typebox/index.js"
+    },
+    "./openapi": {
+      "types": "./dist/openapi/index.d.ts",
+      "import": "./dist/openapi/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "prepublishOnly": "bun run build && bun test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/websockets": "^12.0.0",
+    "@sinclair/typebox": "^0.34.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/websockets": {
+      "optional": true
+    },
+    "@sinclair/typebox": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/testing": "^12.0.0",
+    "@nestjs/websockets": "^12.0.0",
+    "@sinclair/typebox": "^0.34.41",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  }
+}

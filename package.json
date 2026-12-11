@@ -1,0 +1,22 @@
+{
+  "name": "nest-bun-root",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "bun run --cwd packages/nest-bun build",
+    "example": "bun run --cwd examples/basic start",
+    "release:check": "bun run typecheck && bun test && bun run build && cd packages/nest-bun && npm pack --dry-run",
+    "release": "bumpp packages/nest-bun/package.json"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "bumpp": "^12.3.0",
+    "typescript": "^6.0.0"
+  }
+}
